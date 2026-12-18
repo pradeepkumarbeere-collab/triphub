@@ -1,0 +1,4 @@
+Flask==3.0.3
+boto3==1.35.36
+gunicorn==22.0.0
+tzdata==2024.2

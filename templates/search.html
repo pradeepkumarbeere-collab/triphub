@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Search travel</h2>
+<form method="get" class="row">
+<label>Type<select name="travel_type">{% for t in ['all','bus','train','flight','hotel'] %}<option value="{{ t }}" {{ 'selected' if q.travel_type == t }}>{{ t|capitalize }}</option>{% endfor %}</select></label>
+<label>From<input name="origin" value="{{ q.origin }}" placeholder="Hyderabad"></label>
+<label>To / City<input name="destination" value="{{ q.destination }}" placeholder="Delhi"></label>
+<label>Date<input type="date" name="travel_date" value="{{ q.travel_date }}" min="{{ today }}" required></label>
+<button>Search</button></form></div>
+{% if results is not none %}<div class="card scroll">
+{% if results %}<table><tr><th>Type</th><th>Details</th><th>Route</th><th>Date</th><th>Fare (INR)</th><th>Left</th><th></th></tr>
+{% for r in results %}<tr><td class="tag">{{ r.travel_type }}</td><td>{{ r.title }}</td>
+<td>{% if r.origin %}{{ r.origin }} &rarr; {% endif %}{{ r.destination }}</td><td>{{ r.travel_date }}</td>
+<td>{{ r.fare }}</td><td>{{ r.seats_left }}</td>
+<td>{% if session.user_id %}<form method="post" action="{{ url_for('book') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="item_id" value="{{ r.item_id }}"><input type="number" name="quantity" value="1" min="1" max="6" aria-label="Quantity"><button>Book</button></form>
+{% else %}<a href="{{ url_for('login') }}">Log in to book</a>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No options found. Try different places or another date.</p>{% endif %}</div>{% endif %}
+{% endblock %}

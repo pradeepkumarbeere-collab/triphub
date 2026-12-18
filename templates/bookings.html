@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My bookings{% endblock %}{% block content %}
+<div class="card scroll"><h2>My bookings</h2>
+{% if items %}<table><tr><th>ID</th><th>Details</th><th>Route</th><th>Date</th><th>Qty</th><th>Total (INR)</th><th>Status</th><th></th></tr>
+{% for b in items %}<tr><td>{{ b.booking_id }}</td><td><span class="tag">{{ b.travel_type }}</span> {{ b.title }}</td>
+<td>{% if b.origin %}{{ b.origin }} &rarr; {% endif %}{{ b.destination }}</td><td>{{ b.travel_date }}</td>
+<td>{{ b.quantity }}</td><td>{{ b.total_amount }}</td><td>{{ b.booking_status }}</td>
+<td>{% if b.booking_status == 'CONFIRMED' and b.travel_date >= today %}<form method="post" action="{{ url_for('cancel', booking_id=b.booking_id) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="danger">Cancel</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No bookings yet. <a href="{{ url_for('search') }}">Search travel</a></p>{% endif %}</div>{% endblock %}
